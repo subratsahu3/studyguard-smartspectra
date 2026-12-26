@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StudyGuard — Contactless Focus &amp; Eye-Strain Companion</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div>
+          <h1>StudyGuard</h1>
+          <p class="subtitle">Consent-first contactless focus, eye-strain &amp; breathing companion · Presage SmartSpectra SDK</p>
+        </div>
+      </div>
+      <div class="status-group">
+        <span id="modeBadge" class="badge badge-idle">Idle</span>
+        <span id="sdkBadge" class="badge badge-neutral">SDK checking…</span>
+      </div>
+    </header>
+
+    <section class="privacy-card" aria-label="Privacy and session controls">
+      <div class="privacy-copy">
+        <strong>Privacy-first design:</strong> Camera frames are processed in real time only after your explicit consent. StudyGuard never records, saves, or uploads video or images. Wellness cues are informational and <em>not</em> medical advice.
+      </div>
+      <div class="controls-row">
+        <label class="consent-check">
+          <input id="consentCheckbox" type="checkbox" />
+          <span>I consent to local, real-time camera/signal processing for this session (no video stored).</span>
+        </label>
+        <div class="action-row">
+          <select id="modeSelect" aria-label="Input mode">
+            <option value="browser-stream">Live Webcam (SmartSpectra SDK)</option>
+            <option value="native-camera">Native Camera (SmartSpectra SDK)</option>
+            <option value="sandbox-demo">Demo Sandbox (Simulated Signals)</option>
+          </select>
+          <input id="apiKeyInput" type="password" placeholder="Optional API key (or use .env)" autocomplete="off" />
+          <button id="startBtn" class="btn btn-primary" disabled>Start Session</button>
+          <button id="stopBtn" class="btn btn-danger" hidden>Stop &amp; Release Camera</button>
+        </div>
+      </div>
+      <p id="validationBar" class="validation-bar">Ready when you are. Check consent above and choose a mode.</p>
+    </section>
+
+    <main class="grid-main">
+      <section class="metrics-grid" aria-label="Live SmartSpectra signals">
+        <article class="card metric-card">
+          <div class="card-head">
+            <span>Pulse Rate</span>
+            <span id="pulseConf" class="meta">—</span>
+          </div>
+          <div class="metric-value"><span id="pulseVal">—</span><small>BPM</small></div>
+          <div class="metric-foot" id="pulseBase">Baseline: calibrating</div>
+          <canvas id="pulseWave" width="320" height="58"></canvas>
+        </article>
+
+        <article class="card metric-card">
+          <div class="card-head">
+            <span>Breathing Rate</span>
+            <span id="breathConf" class="meta">—</span>
+          </div>
+          <div class="metric-value"><span id="breathVal">—</span><small>br/min</small></div>
+          <div class="metric-foot" id="breathBase">Baseline: calibrating</div>
+          <canvas id="breathWave" width="320" height="58"></canvas>
+        </article>
+
+        <article class="card metric-card">
+          <div class="card-head">
+            <span>Blink Rate</span>
+            <span id="blinkState" class="meta">Eye guard</span>
+          </div>
+          <div class="metric-value"><span id="blinkVal">—</span><small>blinks/min</small></div>
+          <div class="metric-foot">Target: 12–18/min to prevent dry eyes</div>
+          <div class="meter-track"><div id="blinkMeter" class="meter-fill" style="width: 0%"></div></div>
+        </article>
+
+        <article class="card metric-card">
+          <div class="card-head">
+            <span>Relative Focus Load</span>
+            <span id="calBadge" class="meta">0%</span>
+          </div>
+          <div class="metric-value"><span id="loadVal">—</span><small>/ 100</small></div>
+          <div class="metric-foot" id="hrvFoot">HRV RMSSD: — ms</div>
+          <div class="meter-track"><div id="loadMeter" class="meter-fill" style="width: 0%"></div></div>
+        </article>
+      </section>
+
+      <aside class="side-column">
+        <section id="cueCard" class="card cue-card cue-calibrating">
+          <div class="cue-eyebrow">Adaptive Guidance</div>
+          <h2 id="cueTitle">Ready to begin</h2>
+          <p id="cueMessage">Start a session to learn your calm resting baseline and receive gentle eye-rest or breathing cues.</p>
+
+          <div class="pacer-wrap">
+            <div id="breathOrb" class="breath-orb" aria-hidden="true">
+              <span id="orbLabel">4-4-4-4</span>
+            </div>
+            <div class="pacer-meta">
+              <div id="pacerStatus">Guided recovery pacer</div>
+              <div class="pacer-buttons">
+                <button id="startBreathBtn" class="btn btn-soft">60s Box Breathing</button>
+                <button id="startEyeBtn" class="btn btn-soft">20s Eye Rest</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card camera-card">
+          <div class="card-head">
+            <span>Local Preview</span>
+            <span id="sessionTimer" class="meta">00:00</span>
+          </div>
+          <div class="video-frame">
+            <video id="webcamVideo" playsinline muted autoplay></video>
+            <div id="videoPlaceholder" class="video-placeholder">
+              Camera is off. No frames are captured until you consent and start Live Webcam mode.
+            </div>
+          </div>
+          <canvas id="captureCanvas" width="320" height="240" hidden></canvas>
+          <div class="summary-row">
+            <span>Breaks taken: <strong id="breaksCount">0</strong></span>
+            <button id="exportBtn" class="btn btn-outline">Export Summary JSON</button>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      Built for <strong>Presage SmartSpectra SDK Challenge: Round Two</strong> · Best Thoughtful Real-World Use · Non-diagnostic wellness utility.
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

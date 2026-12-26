@@ -2,6 +2,8 @@
 
 **Consent-first contactless focus, eye-strain, and breathing recovery companion** built with the **Presage SmartSpectra SDK** (`@smartspectra/node-sdk`) for the **Presage SmartSpectra SDK Challenge: Round Two** (*Best Thoughtful Real-World Use*).
 
+**[▶ Watch Demo Video (Google Drive)](https://drive.google.com/file/d/1zrYqiEQZE4_ayWu--NJ20rmeimEaxKLO/view?usp=drivesdk)**
+
 ## Why StudyGuard?
 Students and developers routinely stare at screens for hours without realizing their blink rate has dropped (digital eye strain) or that their breathing and pulse have crept upward during late-night study sessions.
 

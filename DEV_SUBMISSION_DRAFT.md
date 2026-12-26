@@ -19,13 +19,18 @@ Students and developers often lose track of how long they have been staring at a
 - **Honest Non-Diagnostic Framing:** Clearly labeled as a wellness utility (not medical advice), with unmistakable `LIVE SMARTSPECTRA` vs `DEMO SANDBOX` mode badges.
 
 ## Demo
-> **[TODO: Replace this line with your 45–60s demo video embed or YouTube/Loom link]**
->
-> *Recommended 45-second recording flow:*
-> 1. Show the consent checkbox + privacy notice → check consent → click **Start Session** in **Live Webcam (SmartSpectra SDK)** mode.
-> 2. Show live pulse, breathing waveform, blink detection, and baseline calibration reaching 100%.
-> 3. Click **60s Box Breathing** or **20s Eye Rest** to show the calm animated pacer orb in action.
-> 4. Click **Export Summary JSON** and **Stop & Release Camera** to demonstrate privacy-safe exit.
+Watch the captioned walkthrough video on Google Drive:  
+**[StudyGuard Demo Walkthrough (Google Drive)](https://drive.google.com/file/d/1zrYqiEQZE4_ayWu--NJ20rmeimEaxKLO/view?usp=drivesdk)**
+
+*Chapters:*
+- `0:00` StudyGuard overview
+- `0:03` Step 1 — Consent-first privacy gate (no video stored or uploaded)
+- `0:06` Step 2 — Personal baseline calibration
+- `0:11` Step 3 — Live pulse, breathing, blink & relative focus load tracking
+- `0:17` Step 4 — Guided `4-4-4-4` Box-Breathing recovery pacer
+- `0:23` Step 5 — One-click **Stop & Release Camera** + aggregate JSON export
+
+*(Note: This walkthrough uses the clearly labeled **Demo Sandbox** mode. For live webcam sensing, clone the repo, add your own free `SMARTSPECTRA_API_KEY` from [physiology.presagetech.com](https://physiology.presagetech.com) into `.env`, and select **Live Webcam (SmartSpectra SDK)**.)*
 
 ## SmartSpectra SDK Integration
 StudyGuard integrates **`@smartspectra/node-sdk` (`^3.5.0`)** in TypeScript/Node.js:

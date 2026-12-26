@@ -41,7 +41,7 @@ StudyGuard integrates **`@smartspectra/node-sdk` (`^3.5.0`)** in TypeScript/Node
   - Triggers a **20-20-20 Eye-Rest Cue** when blink rate dips below 10/min (or every 20 minutes), and a **60s Box-Breathing Reset (`4-4-4-4`)** when pulse or breathing sits well above the user's personal baseline.
 
 ## Code Repository
-> **[TODO: Push `D:\Subrat\studyguard-smartspectra` to GitHub and paste your public repo URL here]**
+[https://github.com/subratsahu3/studyguard-smartspectra](https://github.com/subratsahu3/studyguard-smartspectra)
 
 Setup takes 3 commands:
 ```bash

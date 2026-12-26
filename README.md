@@ -28,7 +28,7 @@ StudyGuard uses your existing webcam—**no wearables, no saved video, no accoun
 
 ### 1. Install & Build
 ```bash
-git clone <YOUR_REPO_URL>
+git clone https://github.com/subratsahu3/studyguard-smartspectra.git
 cd studyguard-smartspectra
 npm install
 npm run build

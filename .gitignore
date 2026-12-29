@@ -5,3 +5,8 @@ dist/
 *.log
 .DS_Store
 coverage/
+
+# Security & cache hygiene
+__pycache__/
+*.py[cod]
+security-artifacts/
